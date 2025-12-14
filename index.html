@@ -1,35 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Emotional Journal</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Emotional Library | Home</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- We'll add new bookshelf-specific styles later -->
+    <style>
+        /* Temporary basic styles for the shelf */
+        body.shelf-page {
+            background: #f5f1e8;
+            font-family: 'Georgia', serif;
+            color: #333;
+        }
+        .header {
+            text-align: center;
+            padding: 2rem 1rem;
+            border-bottom: 2px solid #d4c9b8;
+        }
+        .header h1 {
+            margin: 0;
+            color: #5a3921;
+            font-size: 2.8rem;
+        }
+        .header p {
+            color: #7a6a5a;
+            margin-top: 0.5rem;
+        }
+        #bookshelf-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 2rem;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .nav-buttons {
+            text-align: center;
+            padding: 2rem;
+        }
+        .nav-button {
+            display: inline-block;
+            padding: 12px 28px;
+            margin: 0 10px;
+            background: #8b7355;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .nav-button:hover {
+            background: #6d5a41;
+            transform: translateY(-3px);
+        }
+    </style>
 </head>
-<body>
-  <h1>Emotional Journal</h1>
-
-  <div id="input-area">
-    <textarea id="entry-text" placeholder="Write your journal entry..."></textarea>
-    <div id="mood-buttons">
-      <button data-mood="happy">Happy</button>
-      <button data-mood="calm">Calm</button>
-      <button data-mood="sad">Sad</button>
-      <button data-mood="angry">Angry</button>
+<body class="shelf-page">
+    <div class="header">
+        <h1>📚 My Emotional Library</h1>
+        <p>Each book holds your entries from a month. Click to open and reflect.</p>
     </div>
-    <button id="add-entry">Add Entry</button>
-    <button id="view-reflection">View Reflection Jar</button>
-  </div>
 
-  <div id="bubble-container">
-    <!-- Sparkles will appear inside this container -->
-    <div id="sparkle-container"></div>
-  </div>
+    <div id="bookshelf-container">
+        <!-- Books will be dynamically added here by shelf.js -->
+    </div>
 
-  <!-- Bell sound for popping negative bubbles -->
-  <audio id="bell-sound" src="pop.mp3"></audio>
-  <audio id="burst-sound" src="burst.mp3"></audio>
+    <div class="nav-buttons">
+        <a href="journal.html" class="nav-button">➕ Write New Entry</a>
+        <!-- We'll add a "View All Entries" button later if needed -->
+    </div>
 
-
-  <script src="script.js"></script>
+    <script src="shelf.js"></script>
 </body>
 </html>

@@ -44,12 +44,8 @@ function createBubble(text, mood) {
   // Click behavior
   bubble.addEventListener('click', () => {
     if (mood === 'happy' || mood === 'calm') {
-        // Save to reflection jar
-        saveToReflectionJar(text, mood);
         // Remove from journal view
         bubble.remove();
-        // Feedback for user
-        alert("Bubble saved to your Reflection Jar!");
     } else {
       // Negative bubble: jiggle + pop
       bubble.classList.add('jiggle');
@@ -109,15 +105,3 @@ function createSparkles(x, y) {
     setTimeout(() => sparkle.remove(), 500);
   }
 }
-
-// Save happy/calm bubbles
-function saveToReflectionJar(text, mood) {
-  const stored = JSON.parse(localStorage.getItem('reflectionBubbles')) || [];
-  stored.push({ text, mood });
-  localStorage.setItem('reflectionBubbles', JSON.stringify(stored));
-}
-
-// Go to reflection page
-viewReflectionBtn.addEventListener('click', () => {
-  window.location.href = 'reflection.html';
-});

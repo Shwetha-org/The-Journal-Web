@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Emotional Journal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Emotional Journal</h1>
+
+  <div id="input-area">
+    <textarea id="entry-text" placeholder="Write your journal entry..."></textarea>
+    <div id="mood-buttons">
+      <button data-mood="happy">Happy</button>
+      <button data-mood="calm">Calm</button>
+      <button data-mood="sad">Sad</button>
+      <button data-mood="angry">Angry</button>
+    </div>
+    <button id="add-entry">Add Entry</button>
+  </div>
+
+  <div id="bubble-container">
+    <!-- Sparkles will appear inside this container -->
+    <div id="sparkle-container"></div>
+  </div>
+
+  <!-- Add to journal.html, before the closing </body> tag -->
+  <div style="text-align: center; margin-top: 30px;">
+      <a href="index.html" style="padding: 10px 20px; background: #8b7355; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;">
+          ← Back to Library
+      </a>
+  </div>
+
+  <!-- Bell sound for popping negative bubbles -->
+  <audio id="bell-sound" src="pop.mp3"></audio>
+  <audio id="burst-sound" src="burst.mp3"></audio>
+
+  <script src="journal.js"></script>
+</body>
+</html>

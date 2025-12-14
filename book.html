@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Emotional Library | Book</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Page-specific styles for the book detail view */
+        body.book-page {
+            background: #f9f5ed;
+            font-family: 'Georgia', serif;
+            color: #3a2c1c;
+        }
+
+        .book-header {
+            text-align: center;
+            padding: 2rem 1rem 1.5rem;
+            background: white;
+            margin: 0 auto 2rem;
+            max-width: 800px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid #e6ddcd;
+        }
+
+        .book-header h1 {
+            margin: 0;
+            color: #5a3921;
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .book-meta {
+            color: #7a6a5a;
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 10px 22px;
+            background: #8b7355;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .back-button:hover {
+            background: #6d5a41;
+            transform: translateY(-2px);
+        }
+
+        #entries-container {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            padding: 0 20px;
+        }
+
+        .entry-card {
+            background: white;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+            border-left: 5px solid;
+            transition: transform 0.2s ease;
+            position: relative;
+        }
+
+        .entry-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .entry-mood {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .entry-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .entry-date {
+            font-size: 0.9rem;
+            color: #888;
+            font-style: italic;
+        }
+
+        .no-entries {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #999;
+            font-size: 1.2rem;
+        }
+
+        .mood-filter {
+            text-align: center;
+            margin: 1.5rem 0 2rem;
+        }
+
+        .mood-filter button {
+            margin: 0 5px;
+            padding: 8px 16px;
+            border: 1px solid #d4c9b8;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .mood-filter button.active {
+            background: #8b7355;
+            color: white;
+            border-color: #8b7355;
+        }
+
+        .mood-filter button:hover:not(.active) {
+            background: #f5f1e8;
+        }
+    </style>
+</head>
+<body class="book-page">
+    <div class="book-header">
+        <h1 id="book-title">📖 Loading...</h1>
+        <div class="book-meta">
+            <span id="entry-count">0 entries</span> • 
+            <span id="date-range">Month Year</span>
+        </div>
+        <button class="back-button" id="back-to-shelf">← Back to Library</button>
+    </div>
+
+    <div class="mood-filter" id="mood-filter">
+        <button data-mood="all" class="active">All Entries</button>
+        <button data-mood="happy">😊 Happy</button>
+        <button data-mood="calm">🌊 Calm</button>
+        <button data-mood="sad">😢 Sad</button>
+        <button data-mood="angry">😡 Angry</button>
+    </div>
+
+    <div id="entries-container">
+        <!-- Entries will be loaded here by book.js -->
+        <div class="no-entries" id="no-entries">Loading your entries...</div>
+    </div>
+
+    <script src="book.js"></script>
+</body>
+</html>
